@@ -1,0 +1,25 @@
+{
+ "logo": "logo.jpg",
+ "wa": "081312962519",
+ "houses": [
+  {
+   "id": "mxb212bw",
+   "photos": ["mxb212bw-1.jpg"],
+   "kat": "Rumah",
+   "sts": "Tersedia",
+   "proyek": "BSB VILLAGE",
+   "tipe": "Tipe 60",
+   "harga": "950.000.000",
+   "lok": "BSB VILLAGE",
+   "lt": "180",
+   "lb": "60",
+   "ls": "2200",
+   "air": "PDAM",
+   "kt": "3",
+   "km": "2",
+   "cp": "2",
+   "ket": "SHM"
+  }
+ ],
+ "site": "https://teguhenterprise1932.github.io/KATALOGKU/"
+}
