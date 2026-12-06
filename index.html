@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bestland – Katalog Properti</title>
+<meta property="og:title" content="Bestland – Katalog Properti">
+<meta property="og:description" content="Pilihan rumah dan aset properti dari Bestland. Lihat spesifikasi, foto, dan hubungi kami via WhatsApp.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7f2;--card:#fff;--tx:#1d2b22;--mut:#6b7a70;--pri:#1f5d3a;--gold:#c9973a;--bd:#dde5dc;--ph:#e8eee8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b2620;--tx:#eaf1ec;--mut:#93a499;--bd:#2c3b32;--ph:#0e1511}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--pri);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img,header .lg{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
+header h1{margin:0;font-size:18px}header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+header button.gear{margin-left:auto;width:auto;background:rgba(255,255,255,.18);color:#fff;padding:8px 12px;margin-top:0}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.bar{display:flex;gap:10px;margin-bottom:14px}.bar button{margin-top:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:pointer}
+.ph{aspect-ratio:4/3;background:var(--ph);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.cb{padding:12px}.cb h3{margin:0;font-size:17px}.price{color:var(--gold);font-weight:800;margin:3px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--mut)}.chips span{background:var(--bg);border-radius:8px;padding:3px 8px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;max-width:640px;margin:0 auto}
+h2{font-size:16px;margin:0 0 8px;color:var(--pri)}
+@media (prefers-color-scheme:dark){h2{color:#7fd3a0}}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=number],input[type=tel]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:15px}
+input[type=file]{font-size:13px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600;cursor:pointer;width:100%;margin-top:10px}
+.pri{background:var(--pri);color:#fff}.wa{background:#25a244;color:#fff}.sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}.del{background:transparent;color:#d33;border:1px solid #d33}
+.pv{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.pv div{position:relative;width:92px;height:70px;background:var(--ph);border-radius:8px;border:1px solid var(--bd)}
+.pv img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+.pv b{position:absolute;top:-6px;right:-6px;background:#d33;color:#fff;width:22px;height:22px;border-radius:50%;text-align:center;line-height:22px;font-size:13px;cursor:pointer}
+.main-img{aspect-ratio:4/3;background:var(--ph);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.main-img img{width:100%;height:100%;object-fit:contain;border-radius:12px}
+.th{display:flex;gap:8px;margin:8px 0}.th img{width:72px;height:56px;object-fit:contain;background:var(--ph);border-radius:8px;border:2px solid transparent;cursor:pointer}.th img.on{border-color:var(--gold)}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sp div{background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--mut)}.sp b{display:block;color:var(--tx);font-size:16px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.hide{display:none!important}
+.hero{background:linear-gradient(135deg,#1f5d3a,#2f7d52 60%,#c9973a);color:#fff;border-radius:16px;padding:28px 20px;margin-bottom:14px}
+.hero h2{color:#fff;font-size:24px;line-height:1.25;margin:0 0 8px}.hero p{margin:0 0 14px;opacity:.92;font-size:14.5px;max-width:560px}
+.hero .hb{display:flex;gap:10px;flex-wrap:wrap}.hero .hb button{width:auto;margin:0;padding:12px 18px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.feat div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;font-size:13px;color:var(--mut)}.feat b{display:block;color:var(--tx);font-size:14.5px;margin-bottom:2px}
+.sec-t{font-size:20px;margin:6px 0 10px;color:var(--tx)}
+.ph{position:relative}.bdg{position:absolute;top:8px;left:8px;background:#25a244;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}.bdg.x{background:#c0392b}
+footer{max-width:1000px;margin:10px auto 90px;padding:18px 14px;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--bd)}
+a.btn{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600;margin-top:10px;color:#fff}.hb a.btn{display:inline-block;margin:0;padding:12px 18px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;margin:0;border-radius:30px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:5}
+.chip{width:auto;margin:0 6px 6px 0;padding:7px 14px;font-size:13px;border-radius:20px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}.kat{font-size:11.5px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.4px}.pj{font-size:13px;color:var(--mut);margin:2px 0}
+select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:15px}
+.hint{font-size:12px;color:var(--mut);text-align:center;margin:8px 0 0}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<header>
+  <span class="lg" id="hlogo"></span>
+  <div><h1>Bestland</h1><p>Katalog Properti</p></div>
+  <button class="gear adm" id="gear">⚙︎ Atur</button>
+</header>
+<main>
+<section id="vList">
+  <div class="hero"><h2>Pilihan Rumah &amp; Aset Properti dari Bestland</h2><p>Lihat spesifikasi lengkap, simpan foto katalog, dan hubungi kami langsung lewat WhatsApp.</p>
+    <div class="hb"><a class="btn wa" id="hWa" target="_blank" rel="noopener">Hubungi via WhatsApp</a><button class="sec" id="hCat">Lihat Katalog</button></div></div>
+  <div class="feat"><div><b>🏡 Beragam Aset</b>Rumah, tanah, dan properti lain</div><div><b>📸 Foto &amp; Spesifikasi</b>Info jelas sebelum survei</div><div><b>💬 Konsultasi Cepat</b>Tanya harga &amp; survei via WhatsApp</div></div>
+  <h2 class="sec-t" id="katalog">Katalog</h2>
+  <div id="chips"></div>
+  <div id="projWrap" style="margin-bottom:12px"><select id="fProj"></select></div>
+  <div class="bar adm"><button class="pri" id="add">+ Tambah Properti</button><button class="wa" id="shareAll">Share Katalog</button></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="vForm" class="hide"><div class="panel">
+  <h2 id="fTitle">Tambah Properti</h2>
+  <label>Foto (maks. 3)</label>
+  <input type="file" id="fPhotos" accept="image/*" multiple="">
+  <div class="pv" id="fPv"></div>
+  <div class="row">
+    <div><label>Jenis Aset</label><select id="kat"><option>Rumah</option><option>Tanah</option><option>Ruko</option><option>Lainnya</option></select></div>
+    <div><label>Status</label><select id="sts"><option>Tersedia</option><option>Terjual</option></select></div>
+  </div>
+  <label>Nama Perumahan / Proyek</label><input type="text" id="proyek" placeholder="mis. Panorama View Banjaran">
+  <label>Nama / Tipe Aset</label><input type="text" id="tipe" placeholder="mis. Tipe 36/72 atau Kavling A3">
+  <div class="row">
+    <div><label>Harga (opsional)</label><input type="text" id="harga" placeholder="mis. 350 Juta"></div>
+    <div><label>Lokasi</label><input type="text" id="lok" placeholder="mis. Banjaran"></div>
+    <div><label>Luas Tanah (m²)</label><input type="number" id="lt" inputmode="numeric"></div>
+    <div><label>Luas Bangunan (m²)</label><input type="number" id="lb" inputmode="numeric"></div>
+    <div><label>Listrik (Watt)</label><input type="number" id="ls" inputmode="numeric"></div>
+    <div><label>Air</label><input type="text" id="air" placeholder="PDAM / Sumur"></div>
+    <div><label>Kamar Tidur</label><input type="number" id="kt" inputmode="numeric"></div>
+    <div><label>Kamar Mandi</label><input type="number" id="km" inputmode="numeric"></div>
+    <div><label>Carport (mobil)</label><input type="number" id="cp" inputmode="numeric"></div>
+  </div>
+  <label>Keterangan tambahan (opsional)</label><input type="text" id="ket" placeholder="mis. SHM, siap huni, dekat gerbang">
+  <p class="hint">Kolom yang dikosongkan tidak ditampilkan (cocok untuk tanah / ruko).</p>
+  <button class="pri" id="save">Simpan ke Katalog</button>
+  <button class="sec" id="cancel">Batal</button>
+</div></section>
+
+<section id="vDet" class="hide"><div class="panel">
+  <button class="sec" id="back" style="margin-top:0">← Kembali ke katalog</button>
+  <div style="height:10px"></div>
+  <div class="main-img" id="dMain"></div>
+  <div class="th" id="dTh"></div>
+  <div class="kat" id="dKat"></div>
+  <h2 id="dName" style="font-size:20px;margin:2px 0"></h2>
+  <div class="pj" id="dPj"></div>
+  <div class="price" id="dPrice"></div>
+  <div class="sp" id="dSp"></div>
+  <p class="pj" id="dKet"></p>
+  <a class="btn wa" id="dAsk" target="_blank" rel="noopener">💬 Tanya properti ini via WhatsApp</a>
+  <button class="sec" id="dDl">Simpan Flyer (gambar)</button>
+  <button class="sec" id="dDlP">Simpan Foto Ini</button>
+  <button class="wa adm" id="dShare">Share Flyer ke WhatsApp</button>
+  <a class="btn adm" id="dWaLink" target="_blank" rel="noopener" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)">Kirim teks via WhatsApp (tanpa gambar)</a>
+  <button class="sec adm" id="dCopy">Salin teks</button>
+  <p class="hint adm" id="dMsg"></p>
+  <button class="sec adm" id="dEdit">Edit</button>
+  <button class="del adm" id="dDel">Hapus</button>
+  <p class="hint">Jika tombol simpan tidak berfungsi, tekan lama pada gambar lalu pilih "Simpan".</p>
+  <img id="dFly" alt="Flyer" style="width:100%;border-radius:10px;margin-top:10px;border:1px solid var(--bd)">
+</div></section>
+
+<section id="vSet" class="hide"><div class="panel">
+  <h2>Pengaturan</h2>
+  <label>No. WhatsApp Bestland (tujuan semua tombol WA)</label><input type="tel" id="sWa" placeholder="0812xxxxxxx" inputmode="tel">
+  <label>Logo Bestland</label><input type="file" id="sLogo" accept="image/*">
+  <button class="pri" id="sSave">Simpan</button>
+  <button class="sec" id="sBack">Kembali</button>
+</div></section>
+</main>
+<footer><b>Bestland</b> · Developer Properti<br><span id="fWa"></span></footer>
+<a class="btn wa fab" id="fab" target="_blank" rel="noopener">💬 Tanya via WhatsApp</a>
+<script id="pvdata" type="application/json">{}</script>
+<canvas id="cv" width="1080" height="1440" class="hide"></canvas>
+<script>
+const SKEL=document.documentElement.outerHTML;
+const BASE=location.origin+location.pathname;
+const $=id=>document.getElementById(id), V=['vList','vForm','vDet','vSet'];
+let db={logo:null,wa:'',houses:[]};
+try{db=Object.assign(db,JSON.parse($('pvdata').textContent))}catch(e){}
+let cur=null,editId=null,fp=[],dIdx=0,ADM=false,ART=null,AST=null,DL=null,view='vList',fk='Semua',fpj='Semua';
+const u=id=>String(id), lk=h=>BASE+'#u-'+h.id, code=h=>'BL-'+h.id.toUpperCase();
+const show=v=>{view=v;V.forEach(x=>$(x).classList.toggle('hide',x!==v));$('fab').classList.toggle('hide',v!=='vList');scrollTo(0,0)};
+const setAdm=()=>document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hide',!ADM));
+const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function shrink(f,max=1100){
+  const i=await img(await rd(f));if(!i)return null;
+  const s=Math.min(1,max/Math.max(i.width,i.height)),k=document.createElement('canvas');
+  k.width=Math.round(i.width*s);k.height=Math.round(i.height*s);k.getContext('2d').drawImage(i,0,0,k.width,k.height);
+  return {url:k.toDataURL('image/jpeg',.78),blob:await new Promise(r=>k.toBlob(r,'image/jpeg',.78))};
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const specs=h=>{const o=[];
+  if(h.lt)o.push(['📐','Luas Tanah',h.lt+' m²']);if(h.lb)o.push(['🏠','Luas Bangunan',h.lb+' m²']);
+  if(h.ls)o.push(['⚡','Listrik',h.ls+' Watt']);if(h.air)o.push(['💧','Air',h.air]);
+  if(h.kt)o.push(['🛏️','Kamar Tidur',h.kt]);if(h.km)o.push(['🚿','Kamar Mandi',h.km]);
+  if(h.cp)o.push(['🚗','Carport',h.cp+' Mobil']);if(h.lok)o.push(['📍','Lokasi',h.lok]);return o};
+const bad=()=>document.querySelectorAll('.ph img,.main-img img').forEach(i=>{i.onerror=()=>i.replaceWith('Foto gagal dimuat')});
+async function putPhoto(p){
+  if(p.id)return p.id;
+  try{const r=await AST.upload(p.blob);if(await img(u(r.id)))return r.id}catch(e){}
+  return p.url;
+}
+async function commit(){
+  const json=JSON.stringify(db).replace(/</g,'\\u003c');
+  const html='<!DOCTYPE html>\n'+SKEL.replace(/(<script id="pvdata"[^>]*>)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);
+  try{await ART.publish(html);return true}
+  catch(e){if(e&&e.code==='conflict')return false;ADM=false;setAdm();alert_('Gagal menyimpan: '+(e&&e.code||'error'));return false}
+}
+function hdr(){$('hlogo').innerHTML=db.logo?`<img src="${u(db.logo)}" style="width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain">`:'<svg viewBox="0 0 46 46" width="46" height="46"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M7 33l9-15 5 8 6-12 12 19z" fill="#1f5d3a"/><circle cx="31" cy="12" r="3.5" fill="#c9973a"/></svg>'}
+/* ---- daftar ---- */
+function list(){
+  hdr();setAdm();$('fWa').textContent=db.wa?'WhatsApp: '+db.wa:'';
+  const kats=['Semua',...new Set(db.houses.map(h=>h.kat||'Rumah'))], pjs=['Semua',...new Set(db.houses.map(h=>h.proyek).filter(Boolean))];
+  if(!kats.includes(fk))fk='Semua';if(!pjs.includes(fpj))fpj='Semua';
+  $('chips').innerHTML=kats.length>2?kats.map(k=>`<button class="chip ${k==fk?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join(''):'';
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{fk=b.dataset.k;list()});
+  $('projWrap').classList.toggle('hide',pjs.length<3);
+  $('fProj').innerHTML=pjs.map(p=>`<option value="${esc(p)}" ${p==fpj?'selected':''}>${p=='Semua'?'Semua perumahan / proyek':esc(p)}</option>`).join('');
+  $('fProj').onchange=e=>{fpj=e.target.value;list()};
+  const L=db.houses.filter(h=>(fk=='Semua'||(h.kat||'Rumah')==fk)&&(fpj=='Semua'||h.proyek==fpj));
+  $('grid').innerHTML=L.length?L.map(h=>{const ch=[h.lt&&`LT ${h.lt} m²`,h.lb&&`LB ${h.lb} m²`,h.kt&&`🛏️ ${h.kt}`,h.km&&`🚿 ${h.km}`].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+    return `<div class="card" data-id="${esc(h.id)}"><div class="ph"><span class="bdg ${h.sts==='Terjual'?'x':''}">${esc(h.sts||'Tersedia')}</span>${h.photos[0]?`<img src="${u(h.photos[0])}" alt="">`:'Belum ada foto'}</div><div class="cb"><div class="kat">${esc(h.kat||'Rumah')}</div><h3>${esc(h.tipe)}</h3>${h.proyek?`<div class="pj">${esc(h.proyek)}${h.lok?' · '+esc(h.lok):''}</div>`:''}${h.harga?`<div class="price">Rp ${esc(h.harga)}</div>`:''}<div class="chips">${ch}</div></div></div>`}).join(''):`<div class="empty" style="grid-column:1/-1">${db.houses.length?'Tidak ada properti pada pilihan ini.':(ADM?'Belum ada properti. Tekan "+ Tambah Properti".':'Katalog segera hadir.')}</div>`;
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{location.hash='u-'+c.dataset.id});bad();
+  show('vList');
+}
+/* ---- detail (link unik per properti: #u-<id>) ---- */
+function detail(id){
+  cur=db.houses.find(h=>h.id===id);if(!cur)return list();dIdx=0;setAdm();
+  $('dKat').textContent=cur.kat||'Rumah';$('dName').textContent=cur.tipe+(cur.sts==='Terjual'?' (Terjual)':'');
+  $('dPj').textContent=[cur.proyek,'Kode '+code(cur)].filter(Boolean).join(' · ');$('dPrice').textContent=cur.harga?'Rp '+cur.harga:'';
+  $('dSp').innerHTML=specs(cur).map(s=>`<div>${s[0]} ${s[1]}<b>${esc(s[2])}</b></div>`).join('');$('dKet').textContent=cur.ket||'';
+  gal();show('vDet');flyerImg();
+  $('dAsk').href='https://wa.me/'+num()+'?text='+encodeURIComponent(askMsg(cur));
+  $('dWaLink').href='https://wa.me/?text='+encodeURIComponent(msg(cur));$('dMsg').textContent='';
+}
+function render(){const m=location.hash.match(/^#u-([a-z0-9]+)$/);if(m&&db.houses.some(h=>h.id===m[1]))detail(m[1]);else if(view==='vDet'||view==='vList')list()}
+window.addEventListener('hashchange',render);
+function gal(){
+  $('dMain').innerHTML=cur.photos[dIdx]?`<img src="${u(cur.photos[dIdx])}" alt="">`:'Belum ada foto';
+  $('dTh').innerHTML=cur.photos.length>1?cur.photos.map((p,i)=>`<img src="${u(p)}" class="${i==dIdx?'on':''}" data-i="${i}">`).join(''):'';
+  document.querySelectorAll('#dTh img').forEach(t=>t.onclick=()=>{dIdx=+t.dataset.i;gal()});bad();
+}
+/* ---- flyer: foto utuh ---- */
+const cv=$('cv'),c=cv.getContext('2d');
+function rr(x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function fit(i,x,y,w,h){c.fillStyle='#ebe6d6';rr(x,y,w,h,22);c.fill();if(!i)return;c.save();rr(x,y,w,h,22);c.clip();
+  const s=Math.min(w/i.width,h/i.height),iw=i.width*s,ih=i.height*s;c.drawImage(i,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore()}
+async function flyer(h){
+  const P=await Promise.all(h.photos.map(p=>img(u(p)))),lg=db.logo?await img(u(db.logo)):null,W=1080;
+  c.textAlign='left';c.fillStyle='#f6f3ea';c.fillRect(0,0,W,1440);
+  c.fillStyle='#1f5d3a';c.fillRect(0,0,W,150);c.fillStyle='#c9973a';c.fillRect(0,150,W,6);
+  c.fillStyle='#fff';c.beginPath();c.arc(95,75,55,0,7);c.fill();
+  if(lg){const s=Math.min(96/lg.width,96/lg.height);c.drawImage(lg,95-lg.width*s/2,75-lg.height*s/2,lg.width*s,lg.height*s)}
+  else{c.fillStyle='#1f5d3a';c.beginPath();c.moveTo(45,105);c.lineTo(78,52);c.lineTo(95,80);c.lineTo(115,40);c.lineTo(145,105);c.fill();c.fillStyle='#c9973a';c.beginPath();c.arc(120,35,9,0,7);c.fill()}
+  c.fillStyle='#fff';c.font='800 54px system-ui,sans-serif';c.fillText('BESTLAND',175,82);
+  c.fillStyle='#f0d28a';c.font='600 30px system-ui,sans-serif';c.fillText((h.proyek||h.kat||'Properti').toUpperCase().slice(0,32),175,125);
+  c.textAlign='right';c.fillStyle='#cfe6d6';c.font='600 24px system-ui,sans-serif';c.fillText(code(h),1040,45);c.textAlign='left';
+  const n=P.length;
+  if(n<=1)fit(P[0],40,180,1000,770);
+  else if(n==2){fit(P[0],40,180,1000,510);fit(P[1],40,705,1000,245)}
+  else{fit(P[0],40,180,1000,510);fit(P[1],40,705,490,245);fit(P[2],550,705,490,245)}
+  c.fillStyle='#1f5d3a';c.font='800 50px system-ui,sans-serif';c.fillText(h.tipe.slice(0,22),40,1030);
+  if(h.harga){c.font='800 40px system-ui,sans-serif';const t='Rp '+h.harga,w=c.measureText(t).width+44;
+    c.fillStyle='#c9973a';rr(1040-w,985,w,64,32);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(t,1040-w/2,1030);c.textAlign='left'}
+  specs(h).forEach((s,i)=>{const x=40+(i%4)*254,y=1075+Math.floor(i/4)*92;
+    c.fillStyle='#fff';rr(x,y,238,80,14);c.fill();c.strokeStyle='#e3dcc5';c.lineWidth=2;c.stroke();
+    c.font='32px system-ui,sans-serif';c.fillStyle='#000';c.fillText(s[0],x+12,y+52);
+    c.fillStyle='#6b7a70';c.font='600 17px system-ui,sans-serif';c.fillText(s[1],x+58,y+30);
+    c.fillStyle='#1d2b22';c.font='800 25px system-ui,sans-serif';c.fillText(String(s[2]).slice(0,12),x+58,y+62)});
+  c.fillStyle='#1f5d3a';c.fillRect(0,1275,W,165);c.fillStyle='#c9973a';c.fillRect(0,1275,W,6);
+  c.fillStyle='#fff';c.textAlign='center';c.font='800 40px system-ui,sans-serif';c.fillText('Hubungi Kami Sekarang!',W/2,1340);
+  c.fillStyle='#f0d28a';c.font='800 52px system-ui,sans-serif';c.fillText('📱 '+(db.wa||'0812-xxxx-xxxx'),W/2,1405);c.textAlign='left';
+}
+const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function flyerImg(){try{await flyer(cur);$('dFly').src=cv.toDataURL('image/jpeg',.9)}catch(e){}}
+/* ---- WhatsApp ---- */
+const num=()=>{const d=(db.wa||'').replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d};
+const ask=t=>window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(t),'_blank');
+const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+const askMsg=h=>`Halo Bestland, saya tertarik dengan properti ini:\n*${h.tipe}*${h.proyek?' – '+h.proyek:''}\nKode: ${code(h)}\nLink: ${lk(h)}\n\nMohon info lebih lanjut.`;
+const msg=h=>`*BESTLAND${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${db.wa||''}`;
+async function shareFile(h){
+  const m=$('dMsg');m.textContent='Menyiapkan flyer…';
+  let b;try{await flyer(h);b=await blob()}catch(e){m.textContent='Flyer gagal dibuat. Coba lagi.';return}
+  const f=new File([b],'flyer-'+code(h)+'.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:msg(h)});m.textContent='';return}}
+  catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}
+  try{await saveFile('flyer-'+code(h)+'.png',b)}catch(e){}
+  m.textContent='Menu share tidak tersedia di sini. Flyer disimpan ke perangkat. Tekan "Kirim teks via WhatsApp" lalu lampirkan flyer dari galeri.';
+}
+async function shareText(t){
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(!wa(t)){try{await navigator.clipboard.writeText(t)}catch(e){}const b=$('shareAll');b.textContent='Teks disalin, tempel di WhatsApp';setTimeout(()=>b.textContent='Share Katalog',3500)}
+}
+async function shareFileOld(h){
+  try{await flyer(h);const f=new File([await blob()],'flyer-'+code(h)+'.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:msg(h)});return}}
+  catch(e){if(e.name==='AbortError')return}
+  wa(msg(h));
+}
+async function saveFile(name,b){
+  try{if(DL){await DL.save({filename:name,data:b});return}}catch(e){if(e&&e.code==='declined')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();
+}
+/* ---- form (admin) ---- */
+const F=['kat','sts','proyek','tipe','harga','lok','lt','lb','ls','air','kt','km','cp','ket'];
+function pv(){$('fPv').innerHTML=fp.map((p,i)=>`<div><img src="${p.url||u(p.id)}"><b data-i="${i}">×</b></div>`).join('');
+  document.querySelectorAll('#fPv b').forEach(b=>b.onclick=()=>{fp.splice(+b.dataset.i,1);pv()})}
+function form(h){editId=h?h.id:null;$('fTitle').textContent=h?'Edit Properti':'Tambah Properti';
+  F.forEach(k=>$(k).value=h?(h[k]??''):'');
+  if(!h){$('proyek').value='Panorama View Banjaran';$('lok').value='Banjaran';$('air').value='PDAM'}
+  if(!$('kat').value)$('kat').value='Rumah';if(!$('sts').value)$('sts').value='Tersedia';
+  fp=h?h.photos.map(id=>({id})):[];pv();$('fPhotos').value='';show('vForm')}
+$('fPhotos').onchange=async e=>{for(const f of [...e.target.files]){if(fp.length>=3)break;const d=await shrink(f);if(d)fp.push(d);else alert_('Foto tidak terbaca. Pakai format JPG/PNG.')}e.target.value='';pv()};
+function alert_(t){const o=$('save');o.textContent=t;setTimeout(()=>o.textContent='Simpan ke Katalog',2500)}
+$('save').onclick=async()=>{
+  if(!$('tipe').value.trim())return alert_('Isi nama / tipe aset dulu.');
+  $('save').textContent='Menyimpan…';$('save').disabled=true;
+  try{
+    const ids=[];for(const p of fp)ids.push(await putPhoto(p));
+    const h={id:editId||Date.now().toString(36),photos:ids};F.forEach(k=>h[k]=$(k).value.trim());
+    if(editId)db.houses=db.houses.map(x=>x.id===editId?h:x);else db.houses.unshift(h);
+    if(!(await commit()))alert_('Gagal menyimpan, coba lagi.');
+  }catch(e){alert_('Gagal menyimpan: '+(e&&e.code||'error'))}
+  $('save').disabled=false;
+};
+/* ---- tombol ---- */
+$('add').onclick=()=>form(null);$('cancel').onclick=()=>render();$('back').onclick=()=>{location.hash=''};
+$('dEdit').onclick=()=>form(cur);
+$('dDel').onclick=async function(){if(this.dataset.s!=='1'){this.dataset.s='1';this.textContent='Tekan lagi untuk konfirmasi hapus';setTimeout(()=>{this.dataset.s='';this.textContent='Hapus'},2500);return}
+  const old=cur;db.houses=db.houses.filter(x=>x.id!==old.id);
+  if(await commit())for(const p of old.photos){if(!String(p).startsWith('data:')){try{await AST.delete(p)}catch(e){}}}};
+$('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText(msg(cur));$('dMsg').textContent='Teks disalin. Tempel di WhatsApp.'}catch(e){$('dMsg').textContent='Gagal menyalin teks.'}};
+$('hCat').onclick=()=>$('katalog').scrollIntoView({behavior:'smooth'});
+$('dShare').onclick=()=>shareFile(cur);
+$('dDl').onclick=async()=>{try{await flyer(cur);await saveFile('flyer-'+code(cur)+'.png',await blob())}catch(e){}};
+$('dDlP').onclick=async()=>{try{if(!cur.photos[dIdx])return;await saveFile('foto-'+code(cur)+'-'+(dIdx+1)+'.jpg',await (await fetch(u(cur.photos[dIdx]))).blob())}catch(e){}};
+$('shareAll').onclick=()=>{
+  if(!db.houses.length)return;
+  shareText('*KATALOG BESTLAND*\n\n'+db.houses.map((h,i)=>`${i+1}. *${h.tipe}*${h.proyek?' – '+h.proyek:''}${h.harga?' – Rp '+h.harga:''}\n   ${lk(h)}`).join('\n\n')+`\n\nKatalog lengkap: ${BASE}\nInfo & survei: ${db.wa||''}`);
+};
+$('gear').onclick=()=>{$('sWa').value=db.wa;show('vSet')};$('sBack').onclick=()=>render();
+$('sSave').onclick=async()=>{
+  $('sSave').textContent='Menyimpan…';
+  try{db.wa=$('sWa').value.trim();const f=$('sLogo').files[0];
+    if(f){const d=await shrink(f,400);db.logo=await putPhoto(d)}
+    await commit()}catch(e){$('sSave').textContent='Gagal: '+(e&&e.code||'error')}
+};
+/* ---- mulai ---- */
+function links(){const g='https://wa.me/'+num()+'?text='+encodeURIComponent('Halo Bestland, saya ingin info properti. Katalog: '+BASE);$('hWa').href=g;$('fab').href=g}
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{db=Object.assign(db,d)}).catch(()=>{}).then(()=>{links();render()});
+</script>
+</body>
+</html>

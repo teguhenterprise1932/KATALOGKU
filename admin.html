@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin Katalog Bestland</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f7f2;color:#1d2b22;padding:12px}
+@media(prefers-color-scheme:dark){body{background:#121a15;color:#eaf1ec}.c{background:#1b2620!important;border-color:#2c3b32!important}input,select{background:#121a15!important;color:#eaf1ec!important;border-color:#2c3b32!important}}
+.w{max-width:640px;margin:0 auto}h1{font-size:20px;color:#1f5d3a}h2{font-size:15px;margin:0 0 8px;color:#1f5d3a}
+.c{background:#fff;border:1px solid #dde5dc;border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:12.5px;color:#6b7a70;margin:9px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid #dde5dc;border-radius:9px;font-size:15px;box-sizing:border-box}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:0;border-radius:9px;padding:11px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:8px 6px 0 0;background:#1f5d3a;color:#fff}
+button.s{background:#e8eee8;color:#1d2b22}button.w2{background:#25a244}button.d{background:#fff;color:#d33;border:1px solid #d33}
+.pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pv div{position:relative;width:84px;height:64px;background:#e8eee8;border-radius:8px;font-size:10px;overflow:hidden}.pv img{width:100%;height:100%;object-fit:contain}
+.pv b{position:absolute;top:2px;right:2px;background:#d33;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;cursor:pointer}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #dde5dc;flex-wrap:wrap}.it small{color:#6b7a70}
+.h{font-size:12.5px;color:#6b7a70}
+</style></head><body><div class="w">
+<h1>Admin Katalog Bestland</h1>
+<div class="c"><h2>1. Muat data yang sudah ada</h2><p class="h">Pilih file <b>data.json</b> dari website Anda. Lewati jika baru mulai.</p><input type="file" id="imp" accept=".json,application/json"></div>
+<div class="c"><h2>2. Pengaturan</h2>
+<label>No. WhatsApp</label><input id="wa" type="tel" placeholder="0812xxxxxxx">
+<label>Alamat website (untuk link properti)</label><input id="site" placeholder="https://namaanda.github.io/namarepo/">
+<label>Logo (opsional)</label><input type="file" id="logo" accept="image/*"></div>
+<div class="c"><h2 id="ft">3. Tambah Properti</h2>
+<label>Foto (maks. 3)</label><input type="file" id="ph" accept="image/*" multiple><div class="pv" id="pv"></div>
+<div class="r"><div><label>Jenis</label><select id="kat"><option>Rumah</option><option>Tanah</option><option>Ruko</option><option>Lainnya</option></select></div>
+<div><label>Status</label><select id="sts"><option>Tersedia</option><option>Terjual</option></select></div></div>
+<label>Nama Perumahan / Proyek</label><input id="proyek">
+<label>Nama / Tipe Aset</label><input id="tipe">
+<div class="r"><div><label>Harga</label><input id="harga"></div><div><label>Lokasi</label><input id="lok"></div>
+<div><label>Luas Tanah (m²)</label><input id="lt" type="number"></div><div><label>Luas Bangunan (m²)</label><input id="lb" type="number"></div>
+<div><label>Listrik (Watt)</label><input id="ls" type="number"></div><div><label>Air</label><input id="air"></div>
+<div><label>Kamar Tidur</label><input id="kt" type="number"></div><div><label>Kamar Mandi</label><input id="km" type="number"></div>
+<div><label>Carport</label><input id="cp" type="number"></div></div>
+<label>Keterangan</label><input id="ket">
+<button id="save">Simpan Properti</button><button class="s" id="reset">Kosongkan Form</button></div>
+<div class="c"><h2>Daftar Properti</h2><div id="ls2"></div></div>
+<div class="c"><h2>4. Unduh &amp; Pasang</h2><button id="dl1">Unduh File Pembaruan</button><button class="s" id="zip">Unduh sebagai ZIP</button>
+<p class="h">Tombol pertama mengunduh <b>data.json</b> dan foto baru satu per satu (izinkan unduhan berganda). Unggah semuanya ke repository GitHub (timpa data.json lama). Semua file ada di satu tempat, tanpa folder. Website ikut berubah dalam beberapa menit. Jangan tutup halaman ini sebelum ZIP diunduh.</p></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),F=['kat','sts','proyek','tipe','harga','lok','lt','lb','ls','air','kt','km','cp','ket'];
+let db={wa:'',site:'',logo:null,houses:[]},nf={},fp=[],eid=null;
+const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const rd=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function shrink(f,max){const i=await img(await rd(f));if(!i)return null;const s=Math.min(1,max/Math.max(i.width,i.height)),k=document.createElement('canvas');
+ k.width=Math.round(i.width*s);k.height=Math.round(i.height*s);k.getContext('2d').drawImage(i,0,0,k.width,k.height);
+ return {url:k.toDataURL('image/jpeg',.8),blob:await new Promise(r=>k.toBlob(r,'image/jpeg',.8))}}
+const nm=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+'.jpg';
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const lk=h=>(db.site||'').replace(/\/?$/,'/')+'#u-'+h.id;
+const sp=h=>{const o=[];if(h.lt)o.push('📐 Luas Tanah: '+h.lt+' m²');if(h.lb)o.push('🏠 Luas Bangunan: '+h.lb+' m²');if(h.ls)o.push('⚡ Listrik: '+h.ls+' Watt');if(h.air)o.push('💧 Air: '+h.air);if(h.kt)o.push('🛏️ Kamar Tidur: '+h.kt);if(h.km)o.push('🚿 Kamar Mandi: '+h.km);if(h.cp)o.push('🚗 Carport: '+h.cp+' mobil');if(h.lok)o.push('📍 Lokasi: '+h.lok);return o.join('\n')};
+const msg=h=>'*BESTLAND'+(h.proyek?' – '+h.proyek.toUpperCase():'')+'*\n'+h.tipe+(h.harga?' – Rp '+h.harga:'')+'\n\n'+sp(h)+(h.ket?'\n'+h.ket:'')+'\n\nKode: BL-'+h.id.toUpperCase()+'\nLihat detail & foto: '+lk(h)+'\nInfo & survei: '+db.wa;
+function sets(){$('wa').value=db.wa||'';$('site').value=db.site||''}
+$('wa').oninput=e=>db.wa=e.target.value.trim();$('site').oninput=e=>db.site=e.target.value.trim();
+$('imp').onchange=async e=>{try{db=Object.assign({wa:'',site:'',logo:null,houses:[]},JSON.parse(await e.target.files[0].text()));sets();list()}catch(x){alert('File data.json tidak terbaca.')}};
+$('logo').onchange=async e=>{const d=await shrink(e.target.files[0],400);if(!d)return;const n=nm('logo');nf[n]=d.blob;db.logo=n};
+function pv(){$('pv').innerHTML=fp.map((p,i)=>`<div>${p.url?`<img src="${p.url}">`:`<img src="${esc(p.name)}" alt="${esc(p.name)}">`}<b data-i="${i}">×</b></div>`).join('');
+ document.querySelectorAll('#pv b').forEach(b=>b.onclick=()=>{const p=fp.splice(+b.dataset.i,1)[0];delete nf[p.name];pv()})}
+$('ph').onchange=async e=>{for(const f of [...e.target.files]){if(fp.length>=3)break;const d=await shrink(f,1100);if(!d){alert('Foto tidak terbaca. Pakai JPG/PNG.');continue}const n=nm('p');nf[n]=d.blob;fp.push({name:n,url:d.url})}e.target.value='';pv()};
+function reset(){eid=null;fp=[];F.forEach(k=>$(k).value='');$('kat').value='Rumah';$('sts').value='Tersedia';$('ft').textContent='3. Tambah Properti';pv()}
+$('reset').onclick=reset;
+$('save').onclick=()=>{if(!$('tipe').value.trim())return alert('Isi nama / tipe aset dulu.');
+ const h={id:eid||Date.now().toString(36),photos:fp.map(p=>p.name)};F.forEach(k=>h[k]=$(k).value.trim());
+ db.houses=eid?db.houses.map(x=>x.id===eid?h:x):[h,...db.houses];reset();list()};
+function list(){$('ls2').innerHTML=db.houses.length?db.houses.map(h=>`<div class="it"><div><b>${esc(h.tipe)}</b><br><small>${esc(h.proyek||'')} · ${esc(h.kat||'')} · BL-${esc(h.id.toUpperCase())}</small></div><div>
+ <button class="w2" data-a="wa" data-i="${esc(h.id)}">Kirim ke WA</button><button class="s" data-a="cp" data-i="${esc(h.id)}">Salin link</button><button class="s" data-a="ed" data-i="${esc(h.id)}">Edit</button><button class="d" data-a="de" data-i="${esc(h.id)}">Hapus</button></div></div>`).join(''):'<p class="h">Belum ada properti.</p>';
+ document.querySelectorAll('#ls2 button').forEach(b=>b.onclick=async()=>{const h=db.houses.find(x=>x.id===b.dataset.i),a=b.dataset.a;
+  if(a==='ed'){eid=h.id;F.forEach(k=>$(k).value=h[k]??'');fp=h.photos.map(name=>({name}));$('ft').textContent='Edit Properti';pv();scrollTo(0,0)}
+  else if(a==='de'){if(confirm('Hapus '+h.tipe+'?')){db.houses=db.houses.filter(x=>x.id!==h.id);list()}}
+  else{if(!db.site)return alert('Isi "Alamat website" di Pengaturan dulu agar link properti benar.');
+   if(a==='cp'){try{await navigator.clipboard.writeText(lk(h));b.textContent='Tersalin ✓'}catch(e){prompt('Salin link ini:',lk(h))}}
+   else window.open('https://wa.me/?text='+encodeURIComponent(msg(h)),'_blank')}})}
+$('dl1').onclick=async()=>{const dl=(n,b)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};dl('data.json',new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));for(const [n,b] of Object.entries(nf)){await new Promise(r=>setTimeout(r,600));dl(n,b)}};
+$('zip').onclick=async()=>{if(typeof JSZip==='undefined')return alert('Pustaka ZIP gagal dimuat. Cek koneksi internet.');
+ const z=new JSZip();z.file('data.json',JSON.stringify(db,null,1));for(const [n,b] of Object.entries(nf))z.file(n,b);
+ const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));a.download='bestland-update.zip';a.click()};
+list();
+</script></body></html>
