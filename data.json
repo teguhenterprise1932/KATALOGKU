@@ -41,9 +41,11 @@
  ],
  "site": "https://teguhenterprise1932.github.io/KATALOGKU/",
  "marketing": {
-  "pramono": {
-   "nama": "Pramono",
-   "wa": "088233438549"
-  }
+  "teguh": { "nama": "Teguh", "wa": "081312962519" },
+  "pramono": { "nama": "Pramono", "wa": "088233438549" },
+  "ungky": { "nama": "Ungky", "wa": "085606026006" },
+  "andi": { "nama": "Ust. Andi Sutrisno", "wa": "087745686678" },
+  "alvian": { "nama": "Alvian", "wa": "081229528783" },
+  "syukri": { "nama": "H. A. Syukri", "wa": "085740206145" }
  }
 }
