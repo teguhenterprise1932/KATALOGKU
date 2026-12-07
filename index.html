@@ -113,6 +113,7 @@ select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;back
   <div class="sp" id="dSp"></div>
   <p class="pj" id="dKet"></p>
   <a class="btn wa" id="dAsk" target="_blank" rel="noopener">💬 Tanya properti ini via WhatsApp</a>
+  <a class="btn" id="dMk" target="_blank" rel="noopener" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)">📤 Bagikan properti ini via WhatsApp</a>
   <button class="sec" id="dDl">Simpan Flyer (gambar)</button>
   <button class="sec" id="dDlP">Simpan Foto Ini</button>
   <button class="wa adm" id="dShare">Share Flyer ke WhatsApp</button>
@@ -143,8 +144,9 @@ const BASE=location.origin+location.pathname;
 const $=id=>document.getElementById(id), V=['vList','vForm','vDet','vSet'];
 let db={logo:null,wa:'',houses:[]};
 try{db=Object.assign(db,JSON.parse($('pvdata').textContent))}catch(e){}
+let MK=null,MKC='';
 let cur=null,editId=null,fp=[],dIdx=0,ADM=false,ART=null,AST=null,DL=null,view='vList',fk='Semua',fpj='Semua';
-const u=id=>String(id), lk=h=>BASE+'#u-'+h.id, code=h=>'STE-'+h.id.toUpperCase();
+const u=id=>String(id), home=()=>BASE+(MKC?'?m='+MKC:''), lk=h=>home()+'#u-'+h.id, code=h=>'STE-'+h.id.toUpperCase();
 const show=v=>{view=v;V.forEach(x=>$(x).classList.toggle('hide',x!==v));$('fab').classList.toggle('hide',v!=='vList');scrollTo(0,0)};
 const setAdm=()=>document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hide',!ADM));
 const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -176,7 +178,7 @@ async function commit(){
 function hdr(){$('hlogo').innerHTML=db.logo?`<img src="${u(db.logo)}" style="width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain">`:'<svg viewBox="0 0 46 46" width="46" height="46"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M7 33l9-15 5 8 6-12 12 19z" fill="#1f5d3a"/><circle cx="31" cy="12" r="3.5" fill="#c9973a"/></svg>'}
 /* ---- daftar ---- */
 function list(){
-  hdr();setAdm();$('fWa').textContent=db.wa?'WhatsApp: '+db.wa:'';
+  hdr();setAdm();$('fWa').textContent=awa()?'WhatsApp: '+awa()+(MK&&MK.nama?' ('+MK.nama+')':''):'';
   const kats=['Semua',...new Set(db.houses.map(h=>h.kat||'Rumah'))], pjs=['Semua',...new Set(db.houses.map(h=>h.proyek).filter(Boolean))];
   if(!kats.includes(fk))fk='Semua';if(!pjs.includes(fpj))fpj='Semua';
   $('chips').innerHTML=kats.length>2?kats.map(k=>`<button class="chip ${k==fk?'on':''}" data-k="${esc(k)}">${esc(k)}</button>`).join(''):'';
@@ -197,6 +199,7 @@ function detail(id){
   $('dPj').textContent=[cur.proyek,'Kode '+code(cur)].filter(Boolean).join(' · ');$('dPrice').textContent=cur.harga?'Rp '+cur.harga:'';
   $('dSp').innerHTML=specs(cur).map(s=>`<div>${s[0]} ${s[1]}<b>${esc(s[2])}</b></div>`).join('');$('dKet').textContent=cur.ket||'';
   gal();show('vDet');flyerImg();
+  $('dMk').href='https://wa.me/?text='+encodeURIComponent(msg(cur));
   $('dAsk').href='https://wa.me/'+num()+'?text='+encodeURIComponent(askMsg(cur));
   $('dWaLink').href='https://wa.me/?text='+encodeURIComponent(msg(cur));$('dMsg').textContent='';
 }
@@ -236,16 +239,17 @@ async function flyer(h){
     c.fillStyle='#1d2b22';c.font='800 25px system-ui,sans-serif';c.fillText(String(s[2]).slice(0,12),x+58,y+62)});
   c.fillStyle='#1f5d3a';c.fillRect(0,1275,W,165);c.fillStyle='#c9973a';c.fillRect(0,1275,W,6);
   c.fillStyle='#fff';c.textAlign='center';c.font='800 40px system-ui,sans-serif';c.fillText('Hubungi Kami Sekarang!',W/2,1340);
-  c.fillStyle='#f0d28a';c.font='800 52px system-ui,sans-serif';c.fillText('📱 '+(db.wa||'0812-xxxx-xxxx'),W/2,1405);c.textAlign='left';
+  c.fillStyle='#f0d28a';c.font='800 52px system-ui,sans-serif';c.fillText('📱 '+(awa()||'0812-xxxx-xxxx'),W/2,1405);c.textAlign='left';
 }
 const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
 async function flyerImg(){try{await flyer(cur);$('dFly').src=cv.toDataURL('image/jpeg',.9)}catch(e){}}
 /* ---- WhatsApp ---- */
-const num=()=>{const d=(db.wa||'').replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d};
+const awa=()=>(MK&&MK.wa)||db.wa||'';
+const num=()=>{const d=awa().replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d};
 const ask=t=>window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(t),'_blank');
 const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 const askMsg=h=>`Halo Sukses Teguh Enterprise, saya tertarik dengan properti ini:\n*${h.tipe}*${h.proyek?' – '+h.proyek:''}\nKode: ${code(h)}\nLink: ${lk(h)}\n\nMohon info lebih lanjut.`;
-const msg=h=>`*SUKSES TEGUH ENTERPRISE${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${db.wa||''}`;
+const msg=h=>`*SUKSES TEGUH ENTERPRISE${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${awa()}`;
 async function shareFile(h){
   const m=$('dMsg');m.textContent='Menyiapkan flyer…';
   let b;try{await flyer(h);b=await blob()}catch(e){m.textContent='Flyer gagal dibuat. Coba lagi.';return}
@@ -304,7 +308,7 @@ $('dDl').onclick=async()=>{try{await flyer(cur);await saveFile('flyer-'+code(cur
 $('dDlP').onclick=async()=>{try{if(!cur.photos[dIdx])return;await saveFile('foto-'+code(cur)+'-'+(dIdx+1)+'.jpg',await (await fetch(u(cur.photos[dIdx]))).blob())}catch(e){}};
 $('shareAll').onclick=()=>{
   if(!db.houses.length)return;
-  shareText('*KATALOG SUKSES TEGUH ENTERPRISE*\n\n'+db.houses.map((h,i)=>`${i+1}. *${h.tipe}*${h.proyek?' – '+h.proyek:''}${h.harga?' – Rp '+h.harga:''}\n   ${lk(h)}`).join('\n\n')+`\n\nKatalog lengkap: ${BASE}\nInfo & survei: ${db.wa||''}`);
+  shareText('*KATALOG SUKSES TEGUH ENTERPRISE*\n\n'+db.houses.map((h,i)=>`${i+1}. *${h.tipe}*${h.proyek?' – '+h.proyek:''}${h.harga?' – Rp '+h.harga:''}\n   ${lk(h)}`).join('\n\n')+`\n\nKatalog lengkap: ${home()}\nInfo & survei: ${awa()}`);
 };
 $('gear').onclick=()=>{$('sWa').value=db.wa;show('vSet')};$('sBack').onclick=()=>render();
 $('sSave').onclick=async()=>{
@@ -314,8 +318,8 @@ $('sSave').onclick=async()=>{
     await commit()}catch(e){$('sSave').textContent='Gagal: '+(e&&e.code||'error')}
 };
 /* ---- mulai ---- */
-function links(){const g='https://wa.me/'+num()+'?text='+encodeURIComponent('Halo Sukses Teguh Enterprise, saya ingin info properti. Katalog: '+BASE);$('hWa').href=g;$('fab').href=g}
-fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{db=Object.assign(db,d)}).catch(()=>{}).then(()=>{links();render()});
+function links(){const g='https://wa.me/'+num()+'?text='+encodeURIComponent('Halo Sukses Teguh Enterprise, saya ingin info properti. Katalog: '+home());$('hWa').href=g;$('fab').href=g}
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{db=Object.assign(db,d)}).catch(()=>{}).then(()=>{try{const p=(new URLSearchParams(location.search).get('m')||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(p&&db.marketing&&db.marketing[p]){MK=db.marketing[p];MKC=p}}catch(e){}links();render()});
 </script>
 </body>
 </html>
