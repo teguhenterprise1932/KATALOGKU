@@ -2,9 +2,9 @@
 <html lang="id"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bestland – Katalog Properti</title>
-<meta property="og:title" content="Bestland – Katalog Properti">
-<meta property="og:description" content="Pilihan rumah dan aset properti dari Bestland. Lihat spesifikasi, foto, dan hubungi kami via WhatsApp.">
+<title>Sukses Teguh Enterprise – Katalog Properti</title>
+<meta property="og:title" content="Sukses Teguh Enterprise – Katalog Properti">
+<meta property="og:description" content="Pilihan rumah dan aset properti dari Sukses Teguh Enterprise. Lihat spesifikasi, foto, dan hubungi kami via WhatsApp.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7f2;--card:#fff;--tx:#1d2b22;--mut:#6b7a70;--pri:#1f5d3a;--gold:#c9973a;--bd:#dde5dc;--ph:#e8eee8}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b2620;--tx:#eaf1ec;--mut:#93a499;--bd:#2c3b32;--ph:#0e1511}}
@@ -58,12 +58,12 @@ select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;back
 <body>
 <header>
   <span class="lg" id="hlogo"></span>
-  <div><h1>Bestland</h1><p>Katalog Properti</p></div>
+  <div><h1>Sukses Teguh Enterprise</h1><p>Katalog Properti</p></div>
   <button class="gear adm" id="gear">⚙︎ Atur</button>
 </header>
 <main>
 <section id="vList">
-  <div class="hero"><h2>Pilihan Rumah &amp; Aset Properti dari Bestland</h2><p>Lihat spesifikasi lengkap, simpan foto katalog, dan hubungi kami langsung lewat WhatsApp.</p>
+  <div class="hero"><h2>Pilihan Rumah &amp; Aset Properti dari Sukses Teguh Enterprise</h2><p>Lihat spesifikasi lengkap, simpan foto katalog, dan hubungi kami langsung lewat WhatsApp.</p>
     <div class="hb"><a class="btn wa" id="hWa" target="_blank" rel="noopener">Hubungi via WhatsApp</a><button class="sec" id="hCat">Lihat Katalog</button></div></div>
   <div class="feat"><div><b>🏡 Beragam Aset</b>Rumah, tanah, dan properti lain</div><div><b>📸 Foto &amp; Spesifikasi</b>Info jelas sebelum survei</div><div><b>💬 Konsultasi Cepat</b>Tanya harga &amp; survei via WhatsApp</div></div>
   <h2 class="sec-t" id="katalog">Katalog</h2>
@@ -127,13 +127,13 @@ select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;back
 
 <section id="vSet" class="hide"><div class="panel">
   <h2>Pengaturan</h2>
-  <label>No. WhatsApp Bestland (tujuan semua tombol WA)</label><input type="tel" id="sWa" placeholder="0812xxxxxxx" inputmode="tel">
-  <label>Logo Bestland</label><input type="file" id="sLogo" accept="image/*">
+  <label>No. WhatsApp Sukses Teguh Enterprise (tujuan semua tombol WA)</label><input type="tel" id="sWa" placeholder="0812xxxxxxx" inputmode="tel">
+  <label>Logo Sukses Teguh Enterprise</label><input type="file" id="sLogo" accept="image/*">
   <button class="pri" id="sSave">Simpan</button>
   <button class="sec" id="sBack">Kembali</button>
 </div></section>
 </main>
-<footer><b>Bestland</b> · Developer Properti<br><span id="fWa"></span></footer>
+<footer><b>Sukses Teguh Enterprise</b> · Developer Properti<br><span id="fWa"></span></footer>
 <a class="btn wa fab" id="fab" target="_blank" rel="noopener">💬 Tanya via WhatsApp</a>
 <script id="pvdata" type="application/json">{}</script>
 <canvas id="cv" width="1080" height="1440" class="hide"></canvas>
@@ -144,7 +144,7 @@ const $=id=>document.getElementById(id), V=['vList','vForm','vDet','vSet'];
 let db={logo:null,wa:'',houses:[]};
 try{db=Object.assign(db,JSON.parse($('pvdata').textContent))}catch(e){}
 let cur=null,editId=null,fp=[],dIdx=0,ADM=false,ART=null,AST=null,DL=null,view='vList',fk='Semua',fpj='Semua';
-const u=id=>String(id), lk=h=>BASE+'#u-'+h.id, code=h=>'BL-'+h.id.toUpperCase();
+const u=id=>String(id), lk=h=>BASE+'#u-'+h.id, code=h=>'STE-'+h.id.toUpperCase();
 const show=v=>{view=v;V.forEach(x=>$(x).classList.toggle('hide',x!==v));$('fab').classList.toggle('hide',v!=='vList');scrollTo(0,0)};
 const setAdm=()=>document.querySelectorAll('.adm').forEach(e=>e.classList.toggle('hide',!ADM));
 const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
@@ -217,9 +217,9 @@ async function flyer(h){
   c.textAlign='left';c.fillStyle='#f6f3ea';c.fillRect(0,0,W,1440);
   c.fillStyle='#1f5d3a';c.fillRect(0,0,W,150);c.fillStyle='#c9973a';c.fillRect(0,150,W,6);
   c.fillStyle='#fff';c.beginPath();c.arc(95,75,55,0,7);c.fill();
-  if(lg){const s=Math.min(96/lg.width,96/lg.height);c.drawImage(lg,95-lg.width*s/2,75-lg.height*s/2,lg.width*s,lg.height*s)}
+  if(lg){c.save();c.beginPath();c.arc(95,75,55,0,7);c.clip();const s=Math.min(110/lg.width,110/lg.height);c.drawImage(lg,95-lg.width*s/2,75-lg.height*s/2,lg.width*s,lg.height*s);c.restore()}
   else{c.fillStyle='#1f5d3a';c.beginPath();c.moveTo(45,105);c.lineTo(78,52);c.lineTo(95,80);c.lineTo(115,40);c.lineTo(145,105);c.fill();c.fillStyle='#c9973a';c.beginPath();c.arc(120,35,9,0,7);c.fill()}
-  c.fillStyle='#fff';c.font='800 54px system-ui,sans-serif';c.fillText('BESTLAND',175,82);
+  c.fillStyle='#fff';c.font='800 44px system-ui,sans-serif';c.fillText('SUKSES TEGUH ENTERPRISE',175,82);
   c.fillStyle='#f0d28a';c.font='600 30px system-ui,sans-serif';c.fillText((h.proyek||h.kat||'Properti').toUpperCase().slice(0,32),175,125);
   c.textAlign='right';c.fillStyle='#cfe6d6';c.font='600 24px system-ui,sans-serif';c.fillText(code(h),1040,45);c.textAlign='left';
   const n=P.length;
@@ -244,8 +244,8 @@ async function flyerImg(){try{await flyer(cur);$('dFly').src=cv.toDataURL('image
 const num=()=>{const d=(db.wa||'').replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d};
 const ask=t=>window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(t),'_blank');
 const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
-const askMsg=h=>`Halo Bestland, saya tertarik dengan properti ini:\n*${h.tipe}*${h.proyek?' – '+h.proyek:''}\nKode: ${code(h)}\nLink: ${lk(h)}\n\nMohon info lebih lanjut.`;
-const msg=h=>`*BESTLAND${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${db.wa||''}`;
+const askMsg=h=>`Halo Sukses Teguh Enterprise, saya tertarik dengan properti ini:\n*${h.tipe}*${h.proyek?' – '+h.proyek:''}\nKode: ${code(h)}\nLink: ${lk(h)}\n\nMohon info lebih lanjut.`;
+const msg=h=>`*SUKSES TEGUH ENTERPRISE${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${db.wa||''}`;
 async function shareFile(h){
   const m=$('dMsg');m.textContent='Menyiapkan flyer…';
   let b;try{await flyer(h);b=await blob()}catch(e){m.textContent='Flyer gagal dibuat. Coba lagi.';return}
@@ -304,7 +304,7 @@ $('dDl').onclick=async()=>{try{await flyer(cur);await saveFile('flyer-'+code(cur
 $('dDlP').onclick=async()=>{try{if(!cur.photos[dIdx])return;await saveFile('foto-'+code(cur)+'-'+(dIdx+1)+'.jpg',await (await fetch(u(cur.photos[dIdx]))).blob())}catch(e){}};
 $('shareAll').onclick=()=>{
   if(!db.houses.length)return;
-  shareText('*KATALOG BESTLAND*\n\n'+db.houses.map((h,i)=>`${i+1}. *${h.tipe}*${h.proyek?' – '+h.proyek:''}${h.harga?' – Rp '+h.harga:''}\n   ${lk(h)}`).join('\n\n')+`\n\nKatalog lengkap: ${BASE}\nInfo & survei: ${db.wa||''}`);
+  shareText('*KATALOG SUKSES TEGUH ENTERPRISE*\n\n'+db.houses.map((h,i)=>`${i+1}. *${h.tipe}*${h.proyek?' – '+h.proyek:''}${h.harga?' – Rp '+h.harga:''}\n   ${lk(h)}`).join('\n\n')+`\n\nKatalog lengkap: ${BASE}\nInfo & survei: ${db.wa||''}`);
 };
 $('gear').onclick=()=>{$('sWa').value=db.wa;show('vSet')};$('sBack').onclick=()=>render();
 $('sSave').onclick=async()=>{
@@ -314,7 +314,7 @@ $('sSave').onclick=async()=>{
     await commit()}catch(e){$('sSave').textContent='Gagal: '+(e&&e.code||'error')}
 };
 /* ---- mulai ---- */
-function links(){const g='https://wa.me/'+num()+'?text='+encodeURIComponent('Halo Bestland, saya ingin info properti. Katalog: '+BASE);$('hWa').href=g;$('fab').href=g}
+function links(){const g='https://wa.me/'+num()+'?text='+encodeURIComponent('Halo Sukses Teguh Enterprise, saya ingin info properti. Katalog: '+BASE);$('hWa').href=g;$('fab').href=g}
 fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{db=Object.assign(db,d)}).catch(()=>{}).then(()=>{links();render()});
 </script>
 </body>
