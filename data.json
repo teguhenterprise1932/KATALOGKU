@@ -3,6 +3,24 @@
  "wa": "081312962519",
  "houses": [
   {
+   "id": "bcr7g",
+   "photos": ["kos-bcr7g-1.jpg", "kos-bcr7g-2.jpg", "kos-bcr7g-3.jpg", "kos-bcr7g-4.jpg"],
+   "kat": "Kost",
+   "sts": "Tersedia",
+   "proyek": "Perumahan BCR Blok 7G",
+   "tipe": "Kost Putri 2 Lantai (7 Kamar)",
+   "harga": "1.450.000.000 (nego)",
+   "lok": "Bulusan, Tembalang, Semarang",
+   "lt": "78",
+   "lb": "156",
+   "ls": "",
+   "air": "",
+   "kt": "7",
+   "km": "7",
+   "cp": "",
+   "ket": "SHM. Full penghuni, income ±Rp10,5 juta/bulan. Full furnished, 7 KM dalam, bangunan baru + rooftop. Dekat UNDIP, Unpand, Polines. Listrik token 900 Watt per kamar."
+  },
+  {
    "id": "mxb212bw",
    "photos": ["mxb212bw-1.jpg"],
    "kat": "Rumah",
@@ -10,7 +28,7 @@
    "proyek": "BSB VILLAGE",
    "tipe": "Tipe 60",
    "harga": "950.000.000",
-   "lok": "BSB VILLAGE",
+   "lok": "Banjaran",
    "lt": "180",
    "lb": "60",
    "ls": "2200",
