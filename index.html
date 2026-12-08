@@ -49,6 +49,7 @@ button{border:0;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:
 .ph{position:relative}.bdg{position:absolute;top:8px;left:8px;background:#25a244;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}.bdg.x{background:#c0392b}
 footer{max-width:1000px;margin:10px auto 90px;padding:18px 14px;color:var(--mut);font-size:13px;text-align:center;border-top:1px solid var(--bd)}
 a.btn{display:block;text-align:center;text-decoration:none;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600;margin-top:10px;color:#fff}.hb a.btn{display:inline-block;margin:0;padding:12px 18px}
+.simb{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:12px}.simb h3{margin:0 0 8px;font-size:15px}.sr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px}.sr b{text-align:right}.sr.t{border-top:1px solid var(--bd);margin-top:4px;padding-top:8px;font-size:15px}.sn{font-size:11.5px;color:var(--mut);margin:8px 0 0;line-height:1.4}
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:auto;margin:0;border-radius:30px;padding:13px 18px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:5}
 .chip{width:auto;margin:0 6px 6px 0;padding:7px 14px;font-size:13px;border-radius:20px;background:var(--card);color:var(--tx);border:1px solid var(--bd)}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}.kat{font-size:11.5px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.4px}.pj{font-size:13px;color:var(--mut);margin:2px 0}
 select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font-size:15px}
@@ -111,6 +112,7 @@ select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;back
   <div class="pj" id="dPj"></div>
   <div class="price" id="dPrice"></div>
   <div class="sp" id="dSp"></div>
+  <div id="dSim"></div>
   <p class="pj" id="dKet"></p>
   <a class="btn wa" id="dAsk" target="_blank" rel="noopener">💬 Tanya properti ini via WhatsApp</a>
   <a class="btn" id="dMk" target="_blank" rel="noopener" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)">📤 Bagikan properti ini via WhatsApp</a>
@@ -199,6 +201,7 @@ function detail(id){
   $('dPj').textContent=[cur.proyek,'Kode '+code(cur)].filter(Boolean).join(' · ');$('dPrice').textContent=cur.harga?'Rp '+cur.harga:'';
   $('dSp').innerHTML=specs(cur).map(s=>`<div>${s[0]} ${s[1]}<b>${esc(s[2])}</b></div>`).join('');$('dKet').textContent=cur.ket||'';
   gal();show('vDet');flyerImg();
+  simT=null;showSim();
   $('dMk').href='https://wa.me/?text='+encodeURIComponent(msg(cur));
   $('dAsk').href='https://wa.me/'+num()+'?text='+encodeURIComponent(askMsg(cur));
   $('dWaLink').href='https://wa.me/?text='+encodeURIComponent(msg(cur));$('dMsg').textContent='';
@@ -243,13 +246,35 @@ async function flyer(h){
 }
 const blob=()=>new Promise(r=>cv.toBlob(r,'image/png'));
 async function flyerImg(){try{await flyer(cur);$('dFly').src=cv.toDataURL('image/jpeg',.9)}catch(e){}}
+/* ---- simulasi dana awal & angsuran ---- */
+const SIM0={dp:10,biaya:8,bunga:4.75,tenor:[10,15,20]};let simT=null;
+const simc=()=>Object.assign({},SIM0,db.sim||{});
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+function priceNum(x){x=String(x||'').toLowerCase();const m=x.match(/(\d[\d.,]*)\s*(miliar|milyar|juta|jt|m\b)?/);if(!m)return 0;
+  const u=m[2]||'';let n;if(u){n=parseFloat(m[1].replace(/\./g,'').replace(',','.'))*((u==='juta'||u==='jt')?1e6:1e9)}else n=parseFloat(m[1].replace(/[.,]/g,''));return isFinite(n)?n:0}
+function simCalc(h,t){const c=simc(),p=priceNum(h.harga);if(h.nosim||h.sts==='Terjual'||p<5e7)return null;
+  const ten=t||c.tenor[Math.min(1,c.tenor.length-1)],dp=p*c.dp/100,bi=p*c.biaya/100,pl=p-dp,r=c.bunga/1200,n=ten*12;
+  return{c,p,dp,bi,aw:dp+bi,pl,ten,a:r?pl*r/(1-Math.pow(1+r,-n)):pl/n}}
+function simHtml(h){const s=simCalc(h,simT);if(!s)return '';const c=s.c;
+  return `<div class="simb"><h3>💰 Estimasi Dana yang Perlu Disiapkan</h3>
+<div class="sr"><span>Harga</span><b>${rp(s.p)}</b></div>
+<div class="sr"><span>DP ${c.dp}%</span><b>${rp(s.dp)}</b></div>
+<div class="sr"><span>Biaya lain-lain ±${c.biaya}%</span><b>${rp(s.bi)}</b></div>
+<div class="sr t"><span>Total dana awal</span><b>${rp(s.aw)}</b></div>
+<h3 style="margin-top:14px">Estimasi Angsuran KPR</h3>
+<div style="margin-bottom:6px">${c.tenor.map(t=>`<button class="chip ${t==s.ten?'on':''}" data-t="${t}">${t} tahun</button>`).join('')}</div>
+<div class="sr"><span>Plafon KPR (harga − DP)</span><b>${rp(s.pl)}</b></div>
+<div class="sr t"><span>Angsuran per bulan</span><b>${rp(s.a)}</b></div>
+<p class="sn">Simulasi dengan bunga ${String(c.bunga).replace('.',',')}% per tahun, tenor ${s.ten} tahun. Hanya estimasi, bukan penawaran bank. DP, bunga, dan biaya sebenarnya dapat berbeda. Biaya lain-lain adalah perkiraan (misalnya notaris, BPHTB, administrasi bank).</p></div>`}
+function showSim(){$('dSim').innerHTML=simHtml(cur);document.querySelectorAll('#dSim .chip').forEach(b=>b.onclick=()=>{simT=+b.dataset.t;showSim()})}
+const simLine=h=>{const s=simCalc(h);return s?`\n💰 Estimasi dana awal (DP ${s.c.dp}% + biaya ±${s.c.biaya}%): ${rp(s.aw)}`:''};
 /* ---- WhatsApp ---- */
 const awa=()=>(MK&&MK.wa)||db.wa||'';
 const num=()=>{const d=awa().replace(/\D/g,'');return d.startsWith('0')?'62'+d.slice(1):d};
 const ask=t=>window.open('https://wa.me/'+num()+'?text='+encodeURIComponent(t),'_blank');
 const wa=t=>window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 const askMsg=h=>`Halo Sukses Teguh Enterprise, saya tertarik dengan properti ini:\n*${h.tipe}*${h.proyek?' – '+h.proyek:''}\nKode: ${code(h)}\nLink: ${lk(h)}\n\nMohon info lebih lanjut.`;
-const msg=h=>`*SUKSES TEGUH ENTERPRISE${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${awa()}`;
+const msg=h=>`*SUKSES TEGUH ENTERPRISE${h.proyek?' – '+h.proyek.toUpperCase():''}*\n${h.tipe}${h.harga?' – Rp '+h.harga:''}\n\n`+specs(h).map(s=>`${s[0]} ${s[1]}: ${s[2]}`).join('\n')+(h.ket?`\n${h.ket}`:'')+`${simLine(h)}\n\nKode: ${code(h)}\nLihat detail & foto: ${lk(h)}\nInfo & survei: ${awa()}`;
 async function shareFile(h){
   const m=$('dMsg');m.textContent='Menyiapkan flyer…';
   let b;try{await flyer(h);b=await blob()}catch(e){m.textContent='Flyer gagal dibuat. Coba lagi.';return}
